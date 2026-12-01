@@ -4,11 +4,11 @@
 
 **Rewriting Windows completely from scratch in `no\_std` Rust — built for `x86\_64` with UEFI/BIOS boot, Fluent Design UI, and native Win32 compatibility.**
 
-[!\[Language](https://img.shields.io/badge/Language-Rust%20(no\_\_std)-orange.svg?style=flat-square\&logo=rust)](https://www.rust-lang.org/)
-[!\[Arch](https://img.shields.io/badge/Arch-x86\_\_64-blue.svg?style=flat-square)](https://en.wikipedia.org/wiki/X86-64)
-[!\[Boot](https://img.shields.io/badge/Boot-UEFI%20%7C%20Legacy%20BIOS-green.svg?style=flat-square)](#)
-[!\[Build](https://img.shields.io/badge/Build-27H26%20(OS%2027260)-purple.svg?style=flat-square)](#)
-[!\[QA Status](https://img.shields.io/badge/Stress%20Test-PASS%20100%25-brightgreen.svg?style=flat-square)](#benchmark--kiểm-tải-hệ-thống)
+[Language](https://img.shields.io/badge/Language-Rust%20(no\_\_std)-orange.svg?style=flat-square\&logo=rust)](https://www.rust-lang.org/)
+[Arch](https://img.shields.io/badge/Arch-x86\_\_64-blue.svg?style=flat-square)](https://en.wikipedia.org/wiki/X86-64)
+[Boot](https://img.shields.io/badge/Boot-UEFI%20%7C%20Legacy%20BIOS-green.svg?style=flat-square)](#)
+[Build](https://img.shields.io/badge/Build-27H26%20(OS%2027260)-purple.svg?style=flat-square)](#)
+[QA Status](https://img.shields.io/badge/Stress%20Test-PASS%20100%25-brightgreen.svg?style=flat-square)](#benchmark--kiểm-tải-hệ-thống)
 
 <br/>
 
@@ -95,31 +95,6 @@ Toàn bộ luồng sử dụng được xây dựng tự nhiên như một hệ 
 |**Đóng toàn bộ — Vòng 3**|`21,010.6 KiB` (**`+1.2 KiB` vs Vòng 1**)|`0 B`|`15%` *(vừa đóng)*|**Không rò rỉ bộ nhớ**; `pf\_viol=0`, `0` Panic/Page Fault|
 
 **Kết luận QA (trong thí nghiệm trên):** **ĐẠT (PASS 100%)** — Độ trôi bộ nhớ giữa Vòng 1 và Vòng 3 chỉ `+1.2 KiB` (\~`0 B` leak), `0` lỗi trang / `0` ngoại lệ, CPU khi Idle thực tế ổn định ở `1%–5%` (`PID 0 = 97%–99%`).
-
-\---
-
-## Hướng dẫn Build \& Chạy thử (Getting Started)
-
-### Yêu cầu môi trường
-
-* **Rust Nightly Toolchain** (`rustup toolchain install nightly`)
-* Target: `x86\_64-unknown-none` và `x86\_64-unknown-uefi`
-* **QEMU** (`qemu-system-x86\_64`) + firmware **OVMF** (cho chế độ UEFI)
-
-### Biên dịch \& Chạy trên QEMU
-
-```powershell
-# 1. Biên dịch toàn bộ hệ điều hành ở chế độ Release
-cargo build --release
-
-# 2. Chạy thử trên QEMU (UEFI)
-.\\scripts\\run-qemu.ps1
-
-# 3. Đóng gói file ISO Bootable (UEFI + Legacy BIOS)
-.\\scripts\\build-iso.ps1
-```
-
-File ISO đầu ra sẽ được lưu tại `dist/Rust10\_Build\_27H26.iso` kèm mã kiểm tra `dist/Rust10\_Build\_27H26.iso.sha256`.
 
 \---
 
